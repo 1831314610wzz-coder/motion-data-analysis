@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="面向京剧船底靴穿戴状态下旦角步法研究的本地动作捕捉数据分析平台"
+    />
+    <title>京剧表演动作捕捉数据分析平台</title>
+    <link rel="stylesheet" href="./styles.css?v=20260607-06" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div>
+            <strong>京剧表演动作捕捉</strong>
+            <span>数据分析平台</span>
+          </div>
+        </div>
+
+        <nav id="mainNav" class="main-nav" aria-label="主导航">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-index">01</span>
+            <span>研究总览</span>
+          </button>
+          <button class="nav-item" data-view="import">
+            <span class="nav-index">02</span>
+            <span>数据导入</span>
+          </button>
+          <button class="nav-item" data-view="analysis">
+            <span class="nav-index">03</span>
+            <span>动作分析</span>
+          </button>
+          <button class="nav-item" data-view="comparison">
+            <span class="nav-index">04</span>
+            <span>数据对照</span>
+          </button>
+          <button class="nav-item" data-view="quality">
+            <span class="nav-index">05</span>
+            <span>数据质量</span>
+          </button>
+          <button class="nav-item" data-view="annotations">
+            <span class="nav-index">06</span>
+            <span>定性互证</span>
+          </button>
+          <button class="nav-item" data-view="report">
+            <span class="nav-index">07</span>
+            <span>研究摘要</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="eyebrow">研究边界</span>
+          <p>当前平台处理运动学数据。用力感、支撑感和重心意识需要结合教师评价与演员自述解释。</p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <span id="viewEyebrow" class="eyebrow">研究总览</span>
+            <h1 id="viewTitle">船底靴旦角步法分析</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="trial-select-wrap">
+              <span>当前采集数据</span>
+              <select id="trialSelect" aria-label="选择当前采集数据"></select>
+            </label>
+            <button id="importFileButton" type="button" class="button button-quiet">导入数据文件</button>
+            <button id="exportButton" class="button button-primary" onclick="window.motionApp.downloadReportText()">导出研究摘要</button>
+          </div>
+        </header>
+
+        <section id="viewRoot" class="view-root" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <input id="fileInput" type="file" accept=".csv,.txt,.fbx" hidden />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="./app.js?v=20260607-06"></script>
+  </body>
+</html>

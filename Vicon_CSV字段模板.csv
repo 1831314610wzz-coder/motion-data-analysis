@@ -1,0 +1,5 @@
+Frame,Time,Pelvis_X,Pelvis_Y,Pelvis_Z,LFoot_X,LFoot_Y,LFoot_Z,RFoot_X,RFoot_Y,RFoot_Z,Trunk_Tilt,LHip_Angle,RHip_Angle,LKnee_Angle,RKnee_Angle,LAnkle_Angle,RAnkle_Angle
+1,0.00,0,0,930,0,-70,24,200,70,24,0.2,12,18,16,22,3,8
+2,0.01,2.5,0.2,931,0,-70,24,200,70,24,0.3,12.2,18.1,16.2,22.1,3.1,8.1
+3,0.02,5.1,0.5,932,0,-70,24,200,70,24,0.4,12.5,18.3,16.5,22.2,3.2,8.2
+4,0.03,7.6,0.8,933,0,-70,24,200,70,24,0.5,12.8,18.5,16.7,22.4,3.3,8.3

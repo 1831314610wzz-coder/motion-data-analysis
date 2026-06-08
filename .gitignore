@@ -1,0 +1,35 @@
+# Runtime and local cache
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Local build outputs
+build_pyinstaller/
+one_click_dist/
+mac_script_dist/
+*.exe
+*.zip
+*.spec
+
+# Original or derived motion-capture data
+*.fbx
+*.bvh
+*.c3d
+*.trc
+*.mot
+*.csv.tmp
+_actual_*.fbx
+示例数据/
+原始数据/
+动捕数据/
+
+# Saved comparison archives may contain experiment names, local paths, or research notes
+comparison_archives/
+comparison_archives_backup/
+
+# Local test pages and temporary screenshots
+_actual_*_test.html
+platform_overview_current_*.png
+
