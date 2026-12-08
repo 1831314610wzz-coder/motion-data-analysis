@@ -1,5 +1,6 @@
 # Runtime and local cache
 node_modules/
+.venv/
 __pycache__/
 *.pyc
 .DS_Store
@@ -28,8 +29,20 @@ _actual_*.fbx
 # Saved comparison archives may contain experiment names, local paths, or research notes
 comparison_archives/
 comparison_archives_backup/
+trial_archives/
+trial_archives_backup/
 
 # Local test pages and temporary screenshots
 _actual_*_test.html
 platform_overview_current_*.png
+research_projects/
+research_materials/
+export_bundles/
+research_figures/
+trial_workspaces/
+work/
 
+# Local design tooling, runtime logs and source-file texture placeholder
+.impeccable/
+*.log
+/.00000.jpg

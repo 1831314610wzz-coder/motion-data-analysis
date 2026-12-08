@@ -1,7 +1,9 @@
 #!/bin/zsh
 cd "$(dirname "$0")"
 
-if command -v python3 >/dev/null 2>&1; then
+if [[ -x .venv/bin/python ]]; then
+  .venv/bin/python platform_server.py
+elif command -v python3 >/dev/null 2>&1; then
   python3 platform_server.py
 elif command -v python >/dev/null 2>&1; then
   python platform_server.py

@@ -149,7 +149,26 @@ function segmentLength(first, second) {
   return first.distanceTo(second);
 }
 
-export async function parseFbxFile(file) {
+function firstFrameLowestBonePoint(nodes, axis = "y") {
+  const point = new THREE.Vector3();
+  let minValue = Infinity;
+  let minNodeName = "";
+  nodes.forEach((node) => {
+    if (!node?.isBone) return;
+    node.getWorldPosition(point);
+    const value = point[axis];
+    if (Number.isFinite(value) && value < minValue) {
+      minValue = value;
+      minNodeName = node.name || "";
+    }
+  });
+  return {
+    value: Number.isFinite(minValue) ? minValue : NaN,
+    nodeName: minNodeName,
+  };
+}
+
+export async function parseFbxFile(file, options = {}) {
   const buffer = await file.arrayBuffer();
   const loader = new FBXLoader();
   let root;
@@ -168,7 +187,8 @@ export async function parseFbxFile(file) {
   root.traverse((node) => {
     if (node.name) nodes.push(node);
   });
-  const boneCount = nodes.filter((node) => node.isBone).length;
+  const boneNodes = nodes.filter((node) => node.isBone);
+  const boneCount = boneNodes.length;
   if (!nodes.length) throw new Error("FBX 中没有可识别的骨骼或命名节点。");
 
   const bones = Object.fromEntries(
@@ -202,10 +222,13 @@ export async function parseFbxFile(file) {
     Object.keys(BONE_CANDIDATES).map((key) => [key, new THREE.Vector3()]),
   );
   const rows = [];
+  let firstFrameLowestPoint = { value: NaN, nodeName: "" };
   for (let frame = 0; frame < requestedFrames; frame += 1) {
+    if(frame % 500 === 0){options.onProgress?.({processed:frame,total:requestedFrames});await new Promise(resolve=>setTimeout(resolve,0));}
     const time = Math.min(duration, frame / fps);
     mixer.setTime(time);
     root.updateMatrixWorld(true);
+    if (frame === 0) firstFrameLowestPoint = firstFrameLowestBonePoint(boneNodes, "y");
     Object.entries(bones).forEach(([key, node]) => worldPosition(node, points[key]));
     const angles = jointAngles(points);
     const row = { Frame: frame + 1, Time: time };
@@ -230,6 +253,7 @@ export async function parseFbxFile(file) {
     rows.push(row);
   }
   mixer.stopAllAction();
+  options.onProgress?.({processed:requestedFrames,total:requestedFrames});
   mixer.uncacheRoot(root);
 
   const warnings = [];
@@ -256,9 +280,11 @@ export async function parseFbxFile(file) {
       fps,
       frameCount: rows.length,
       boneCount,
-      boneNames: nodes.filter((node) => node.isBone).map((node) => node.name),
+      boneNames: boneNodes.map((node) => node.name),
       nodeCount: nodes.length,
       unitScaleFactor: unitInfo.unitScaleFactor,
+      firstFrameLowestPointRaw: firstFrameLowestPoint.value,
+      firstFrameLowestPointNodeName: firstFrameLowestPoint.nodeName,
       recognizedBones: Object.fromEntries(
         Object.entries(bones).map(([key, node]) => [key, node?.name || "未识别"]),
       ),
